@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "An Exact 4/3 Negative Correlation Bound for Spanning Forests"
+message: "If you use this proof, its Lean 4 formalization, or verification artifacts, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Sonntag
+    given-names: Sebastian
+    email: sebastian.sonntag@tuni.fi
+    affiliation: Tampere University
+version: "v1.0.0"
+date-released: "2026-12-29"
+license: Apache-2.0
+keywords:
+  - spanning forests
+  - negative correlation
+  - stable polynomials
+  - Lean 4
+  - exact arithmetic
+references:
+  - type: article
+    title: "Negative correlation for spanning forests"
+    authors:
+      - family-names: Purbhoo
+        given-names: Kevin
+    identifiers:
+      - type: other
+        value: "arXiv:2612.21051v1"
