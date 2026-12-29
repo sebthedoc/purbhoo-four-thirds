@@ -60,7 +60,7 @@ Psi(P) = (1/4) * (partial_{z_1} P)|_{z_e = y_e, z_f = y_f, z_2 = 1, z_3 = 1}.
 
 ## 3. Verification Performed
 
-1. Exact rational verification of both Certificate 1 and Certificate 2 (for t = 0 and t = 1/2) on all 15 set partitions: `swarm6/purbhoo-forests/verify_four_thirds.py` (uses Python `fractions.Fraction`).
+1. Exact rational verification of both Certificate 1 and Certificate 2 (for t = 0 and t = 1/2) on all 15 set partitions: `verify_four_thirds.py` (uses Python `fractions.Fraction`).
 2. End-to-end exact rational graph verification of Certificate 2 on C_4, K_4, weighted K_4, K_4 with parallel edges and a loop, K_5, and K_{3,3}, checking both condition (I') and stability (bc - ad >= 0) of Psi F_{02}(H_bar; A(z); y).
 3. Direct matrix-determinant check of Purbhoo's formula F_{02}(H_bar; (1/2) y_e B_e + (1/2) y_f B_f; y) = Phi_{H_bar} det(I + A + L(H_bar; x) + D(H_bar; x))|_{x=y} on weighted C_4 ([2, 3]) and weighted K_4 ([1, 2, 3, 4]): matched forest sums to 15 decimal places.
 4. Randomized check of Certificate 1 on 100 random weighted graphs (4 to 6 vertices, loops and parallel edges allowed): min(bc - ad) >= 0 and max(AD/BC) <= 1.000000.
@@ -80,6 +80,6 @@ We tested broader exact-stability-preserver families in Python:
 
 ## 5. Open Next Step and Lean 4 Potential
 
-- Certificate 1 is exceptionally short and well-suited for Lean 4 formalization: once Purbhoo's matrix-forest decomposition (Theorem 4.2) and stability lemma (Lemma 5.1) are formalized, the entire proof of P[e in K, f in K] <= (4/3) P[e in K] P[f in K] reduces to verifying 15 explicit rational inequalities.
+- Certificate 1 is short and well-suited for Lean 4 formalization. The 15-partition rational certificates (Certificates 1 and 2), partition completeness, rank-1 PSD form, and Lemma 8.1 algebraic step are formalized in `lean/PurbhooFourThirds.lean` (zero `sorry`, zero `admit`, zero `native_decide`, zero extra axioms); Purbhoo's matrix-forest decomposition (Theorem 4.2) and stability lemma (Lemma 5.1) remain the unformalized prerequisites from `arXiv:2612.21051v1`.
 - Pushing Theta strictly below 4/3 (or to 1) via Lemma 6.1 remains open. Our experiments show that pure partial-derivative-and-evaluation maps with rank-1-plus-PSD-constant matrices hit a barrier at 4/3; beating 4/3 appears to require genuinely non-trivial higher-degree or Lorentzian-symbol stability preservers Psi that map the 1-shared-block partitions closer to 1 + y_e + y_f + y_e y_f without increasing the y_e and y_f coefficients.
-- Note on scope: this report documents a new rigorous bound (Theta = 4/3) derived inside Purbhoo's published framework (`arXiv:2612.21051v1`), improving on the paper's published bound (Theta approx 1.6952). No edits were made to `~/Code/fama/main`.
+- Note on scope: this report documents a new rigorous bound (Theta = 4/3) derived inside Purbhoo's published framework (`arXiv:2612.21051v1`), improving on the paper's published bound (Theta approx 1.6952).

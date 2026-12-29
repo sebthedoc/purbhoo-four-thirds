@@ -1,8 +1,8 @@
 # Gate Review: Purbhoo Spanning Forest Bound (Theta = 4/3)
 
 Target reviewed:
-- `swarm6/purbhoo-forests/REPORT.md`
-- `swarm6/purbhoo-forests/verify_four_thirds.py`
+- `PROOF.md`
+- `verify_four_thirds.py`
 - Source paper: Kevin Purbhoo, "Negative correlation for spanning forests", arXiv:2612.21051v1 (`ForestStable.tex`, 2351 lines, submitted 13 Dec 2026)
 
 Verdict: PASS
@@ -65,13 +65,13 @@ No sign error, factor-of-2 error, missing hypothesis, or invalid invocation of T
 
 ## 3. Independent Verification Executed
 
-1. Ran `python3 swarm6/purbhoo-forests/verify_four_thirds.py`: exit 0, exact rational pass for Certificate 1 and Certificate 2 (`t = 0`, `t = 1/2`) on all 15 partitions.
-2. Wrote and ran independent exact rational verification script (`$RCT_SWARM_TMP/gate-purbhoo/independent_gate_check.py`):
+1. Ran `python3 verify_four_thirds.py`: exit 0, exact rational pass for Certificate 1 and Certificate 2 (`t = 0`, `t = 1/2`) on all 15 partitions.
+2. Wrote and ran an independent exact rational verification script (temporary file, deleted after review):
    - Directly evaluated `Phi_{Hbar} det(I + A + L(Hbar; x) + D(Hbar; x))|_{x = y}` without invoking Theorem 4.2, and cross-checked exact equality with `sum_pi det(I + A[pi]) F_pi(Hbar; y)` on `C_4`, extreme-weighted `C_4`, `K_4`, weighted `K_4` with parallel edges and loops, bridge/parallel copy graph, `P_4`, heavy 2-edge cut, `K_{2,4}`, `K_{3,3}`, and `K_5`.
    - Independently enumerated spanning forests by brute force to obtain exact `F_0(G; y) = A y_e y_f + B y_e + C y_f + D`.
    - Confirmed `a >= (3/4) A`, `b <= B`, `c <= C`, `d >= D`, `bc - ad >= 0`, and `AD/(BC) <= 1` on all 10 named graphs (exact) and on 500 random weighted graphs (4 to 6 vertices, loops and parallel edges allowed, weights spanning 6 orders of magnitude; `max AD/(BC) = 1.00000000`, `min (bc - ad)/d^2 = 0.00000000`).
 
 ## 4. Minor Observations (Non-Blocking)
 
-- `swarm6/purbhoo-forests/REPORT.md` Section 2 mentions Certificate 2 "for any t in [0, 1]" while `verify_four_thirds.py` explicitly verifies `t = 0` and `t = 1/2` (and `t = 1` follows by symmetry). For Lean 4 formalization, Certificate 1 is strictly simpler (zero auxiliary variables, 15 elementary rational checks).
-- Downloaded arXiv files (`src.tar.gz`, `ForestStable.tex`) under `$RCT_SWARM_TMP/gate-purbhoo/` were deleted after review.
+- `PROOF.md` Section 2 mentions Certificate 2 "for any t in [0, 1]" while `verify_four_thirds.py` explicitly verifies `t = 0` and `t = 1/2` (and `t = 1` follows by symmetry). For Lean 4 formalization, Certificate 1 is strictly simpler (zero auxiliary variables, 15 elementary rational checks).
+- Downloaded arXiv files (`src.tar.gz`, `ForestStable.tex`) were stored in a temporary directory and deleted after review.

@@ -3,7 +3,7 @@
 
 Pure Lean 4 (no Mathlib) formalization of the finite cleared-integer certificates
 for the Theta = 4/3 negative correlation bound on spanning forests in Purbhoo's
-framework (`arXiv:2612.21051v1`, Lemma 8.1 / Problem 283 / v53.219):
+framework (`arXiv:2612.21051v1`, Lemma 8.1):
 
 For every finite graph G (loops and parallel edges allowed), every pair of
 distinct edges e, f in E(G), and all y >= 0, Purbhoo's Lemma 5.1, Theorem 4.2,
