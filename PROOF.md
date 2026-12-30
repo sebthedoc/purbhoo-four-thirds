@@ -1,3 +1,5 @@
+> Priority note (30 December 2026). Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+
 # Report: Purbhoo's Negative Correlation Strategy for Spanning Forests
 
 ## 1. Target and Status Check
@@ -16,7 +18,7 @@
 
 ## 2. Main Result: Exact Elementary Bound Theta = 4/3
 
-We obtain an exact, unconditional, finite certificate for Lemma 8.1 (`lem:approximate`) of `arXiv:2612.21051v1` with Theta = 4/3 (improving Purbhoo's 1.6952 and Branden-Huh's 2).
+We obtain an exact, unconditional, finite certificate for Lemma 8.1 (`lem:approximate`) of `arXiv:2612.21051v1` with Theta = 4/3.
 
 Theorem (following directly from Purbhoo's Lemma 5.1, Theorem 4.2, and Lemma 8.1):
 For every finite graph G (loops and parallel edges allowed), every pair of distinct edges e, f in E(G), and all y >= 0,
@@ -82,4 +84,4 @@ We tested broader exact-stability-preserver families in Python:
 
 - Certificate 1 is short and well-suited for Lean 4 formalization. The 15-partition rational certificates (Certificates 1 and 2), partition completeness, rank-1 PSD form, and Lemma 8.1 algebraic step are formalized in `lean/PurbhooFourThirds.lean` (zero `sorry`, zero `admit`, zero `native_decide`, zero extra axioms); Purbhoo's matrix-forest decomposition (Theorem 4.2) and stability lemma (Lemma 5.1) remain the unformalized prerequisites from `arXiv:2612.21051v1`.
 - Pushing Theta strictly below 4/3 (or to 1) via Lemma 6.1 remains open. Our experiments show that pure partial-derivative-and-evaluation maps with rank-1-plus-PSD-constant matrices hit a barrier at 4/3; beating 4/3 appears to require genuinely non-trivial higher-degree or Lorentzian-symbol stability preservers Psi that map the 1-shared-block partitions closer to 1 + y_e + y_f + y_e y_f without increasing the y_e and y_f coefficients.
-- Note on scope: this report documents a new rigorous bound (Theta = 4/3) derived inside Purbhoo's published framework (`arXiv:2612.21051v1`), improving on the paper's published bound (Theta approx 1.6952).
+- Note on scope: this report documents a certificate for the bound (Theta = 4/3) derived inside Purbhoo's published framework (`arXiv:2612.21051v1`).

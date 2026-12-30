@@ -3,7 +3,7 @@
   "upload_type": "software",
   "version": "v1.0.0",
   "publication_date": "2026-12-29",
-  "description": "An exact, unconditional finite certificate establishing the bound Theta = 4/3 in Kevin Purbhoo's negative correlation framework for spanning forests (arXiv:2612.21051v1, Lemma 8.1), including a mathematical report, an independent audit, an exact rational Python verifier (fractions.Fraction), and a pure Lean 4 (v4.36.0, no Mathlib) formalization.",
+  "description": "Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here. Includes a written report, an audit, an exact Python verifier and a Lean 4 file for the finite certificates.",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
