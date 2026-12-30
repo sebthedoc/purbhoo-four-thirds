@@ -1,4 +1,4 @@
-> Priority note (30 December 2026). Answered earlier by others: J. Leake and S. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for uniform random forests of any graph, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
+> Priority note (30 December 2026). Answered earlier by others: J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026), Theorem 7, prove the constant 4/3 for random forests of any finite graph with any positive edge weights, which covers our bound, and I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026), proves the smaller constant 76/75 for all edge weights and any two distinct edges. Our result (29 December 2026) came later and is weaker than the latter. It is not counted as solved here.
 
 # Report: Purbhoo's Negative Correlation Strategy for Spanning Forests
 
@@ -14,7 +14,9 @@
 - Prior bounds:
   - Branden and Huh (2020): Theta = 2.
   - Purbhoo (arXiv:2612.21051v1, Theorem 1.3 / Example 8.1): Theta approx 1.6952 for non-adjacent edges; exact Theta = 1 for adjacent edges (Theorem 1.2).
-- Status check (29 December 2026): No resolution of Conjecture 1.1 found on arXiv, Zenodo, Palomar, or GitHub. Related 2026 papers cover restricted cases only (`arXiv:2603.10738` for complete graphs, and Igor Kortchemski's Lean 4 formalized large-fugacity theorem).
+  - J. Leake and A. Li, arXiv:2611.05228v1 (3 November 2026): 4/3 for any positive edge weights.
+  - I. Bolívar Centeno, doi:10.5281/zenodo.25341014 (17 December 2026): 76/75.
+- Status check (29 December 2026): No resolution of Conjecture 1.1 found on arXiv, Zenodo, Palomar, or GitHub. Related 2026 papers cover restricted cases only (`arXiv:2603.10738` for complete graphs, and Igor Kortchemski's Lean 4 formalized large-fugacity theorem). That search missed the two works listed above.
 
 ## 2. Main Result: Exact Elementary Bound Theta = 4/3
 
@@ -83,5 +85,5 @@ We tested broader exact-stability-preserver families in Python:
 ## 5. Open Next Step and Lean 4 Potential
 
 - Certificate 1 is short and well-suited for Lean 4 formalization. The 15-partition rational certificates (Certificates 1 and 2), partition completeness, rank-1 PSD form, and Lemma 8.1 algebraic step are formalized in `lean/PurbhooFourThirds.lean` (zero `sorry`, zero `admit`, zero `native_decide`, zero extra axioms); Purbhoo's matrix-forest decomposition (Theorem 4.2) and stability lemma (Lemma 5.1) remain the unformalized prerequisites from `arXiv:2612.21051v1`.
-- Pushing Theta strictly below 4/3 (or to 1) via Lemma 6.1 remains open. Our experiments show that pure partial-derivative-and-evaluation maps with rank-1-plus-PSD-constant matrices hit a barrier at 4/3; beating 4/3 appears to require genuinely non-trivial higher-degree or Lorentzian-symbol stability preservers Psi that map the 1-shared-block partitions closer to 1 + y_e + y_f + y_e y_f without increasing the y_e and y_f coefficients.
+- The constant 76/75 of Bolívar Centeno is already below 4/3. Whether Lemma 6.1 alone can go below 4/3 was not settled here. Our experiments show that pure partial-derivative-and-evaluation maps with rank-1-plus-PSD-constant matrices hit a barrier at 4/3; beating 4/3 appears to require genuinely non-trivial higher-degree or Lorentzian-symbol stability preservers Psi that map the 1-shared-block partitions closer to 1 + y_e + y_f + y_e y_f without increasing the y_e and y_f coefficients.
 - Note on scope: this report documents a certificate for the bound (Theta = 4/3) derived inside Purbhoo's published framework (`arXiv:2612.21051v1`).

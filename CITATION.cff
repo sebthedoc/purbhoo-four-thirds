@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "An Exact 4/3 Negative Correlation Bound for Spanning Forests"
+title: "A further certificate of the 4/3 bound for spanning forests (answered earlier by others)"
 message: "If you use this proof, its Lean 4 formalization, or verification artifacts, please cite it using the metadata below."
 type: software
 authors:
@@ -7,8 +7,8 @@ authors:
     given-names: Sebastian
     email: sebastian.sonntag@tuni.fi
     affiliation: Tampere University
-version: "v1.0.0"
-date-released: "2026-12-29"
+version: "v1.1.0"
+date-released: "2026-12-30"
 license: Apache-2.0
 keywords:
   - spanning forests
